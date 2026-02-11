@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoBliks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Боковая панель -->
+    <div class="sidebar">
+        <div class="logo">RoBliks</div>
+        <div class="user-info">
+            <div class="user-avatar" id="sidebarAvatar">👤</div>
+            <div class="user-name" id="sidebarUsername">Пользователь</div>
+            <div class="user-coins" id="sidebarCoins">💰 0 BlixCoin</div>
+        </div>
+        <nav class="nav-menu">
+            <div class="nav-item active" onclick="showPage('home')">
+                <span>🏠</span> Главная страница
+            </div>
+            <div class="nav-item" onclick="showPage('posts')">
+                <span>📝</span> Посты
+            </div>
+            <div class="nav-item" onclick="showPage('profile')">
+                <span>👤</span> Профиль
+            </div>
+            <div class="nav-item" onclick="showPage('avatar')">
+                <span>🎨</span> Аватар
+            </div>
+            <div class="nav-item" onclick="showPage('shop')">
+                <span>🛒</span> Магазин
+            </div>
+            <div class="nav-item" onclick="showPage('friends')">
+                <span>👥</span> Друзья
+            </div>
+            <div class="nav-item" onclick="logout()">
+                <span>🚪</span> Выйти
+            </div>
+        </nav>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <div class="page active" id="homePage">
+            <h1>Популярные игры</h1>
+            <div class="games-grid">
+                <div class="game-card" onclick="playGame('obby')">
+                    <div class="game-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <span style="font-size: 60px;">🏃</span>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-title">Mega Obby</div>
+                        <div class="game-desc">Паркур челлендж</div>
+                        <div class="game-players">👥 15.2K игроков</div>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="playGame('lobby')">
+                    <div class="game-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <span style="font-size: 60px;">🎪</span>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-title">Chill Lobby</div>
+                        <div class="game-desc">Место для общения</div>
+                        <div class="game-players">👥 8.7K игроков</div>
+                    </div>
+                </div>
+
+                <div class="game-card" onclick="playGame('runner')">
+                    <div class="game-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <span style="font-size: 60px;">⚡</span>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-title">Speed Runner</div>
+                        <div class="game-desc">Беги и прыгай!</div>
+                        <div class="game-players">👥 12.1K игроков</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПОСТЫ -->
+        <div class="page" id="postsPage">
+            <h1>Лента постов</h1>
+            
+            <div class="create-post">
+                <textarea id="postText" placeholder="Что у вас нового?" class="post-input"></textarea>
+                <button onclick="createPost()" class="cta-button">Опубликовать</button>
+            </div>
+
+            <div id="postsContainer" class="posts-container">
+                <!-- Посты будут здесь -->
+            </div>
+        </div>
+
+        <!-- ПРОФИЛЬ -->
+        <div class="page" id="profilePage">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <div class="profile-info">
+                    <h1 id="profileUsername">Пользователь</h1>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="profileFriends">0</div>
+                            <div class="stat-label">Друзей</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="profileFollowers">0</div>
+                            <div class="stat-label">Подписчиков</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="profileCoins">0</div>
+                            <div class="stat-label">BlixCoin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Мои посты</h2>
+            <div id="userPostsContainer" class="posts-container">
+                <!-- Посты пользователя -->
+            </div>
+        </div>
+
+        <!-- АВАТАР -->
+        <div class="page" id="avatarPage">
+            <h1>Настройка аватара</h1>
+            <div class="avatar-customizer">
+                <div class="avatar-preview">
+                    <div class="big-avatar" id="avatarPreview">👤</div>
+                </div>
+                <div class="avatar-options">
+                    <h3>Выберите эмодзи:</h3>
+                    <div class="emoji-grid">
+                        <div class="emoji-option" onclick="setAvatar('👤')">👤</div>
+                        <div class="emoji-option" onclick="setAvatar('😀')">😀</div>
+                        <div class="emoji-option" onclick="setAvatar('😎')">😎</div>
+                        <div class="emoji-option" onclick="setAvatar('🤖')">🤖</div>
+                        <div class="emoji-option" onclick="setAvatar('👽')">👽</div>
+                        <div class="emoji-option" onclick="setAvatar('🦸')">🦸</div>
+                        <div class="emoji-option" onclick="setAvatar('🧙')">🧙</div>
+                        <div class="emoji-option" onclick="setAvatar('🐱')">🐱</div>
+                        <div class="emoji-option" onclick="setAvatar('🐶')">🐶</div>
+                        <div class="emoji-option" onclick="setAvatar('🦊')">🦊</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- МАГАЗИН -->
+        <div class="page" id="shopPage">
+            <h1>Магазин</h1>
+            <div class="shop-balance">
+                Ваш баланс: <span id="shopCoins">0</span> 💰 BlixCoin
+            </div>
+
+            <div class="shop-grid">
+                <div class="shop-item">
+                    <div class="shop-item-icon">🎩</div>
+                    <div class="shop-item-name">Цилиндр</div>
+                    <div class="shop-item-price free">Бесплатно</div>
+                    <button onclick="buyItem('Цилиндр', 0, '🎩')" class="shop-buy-btn">Получить</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-icon">😎</div>
+                    <div class="shop-item-name">Очки</div>
+                    <div class="shop-item-price free">Бесплатно</div>
+                    <button onclick="buyItem('Очки', 0, '😎')" class="shop-buy-btn">Получить</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-icon">👑</div>
+                    <div class="shop-item-name">Корона</div>
+                    <div class="shop-item-price">50 💰</div>
+                    <button onclick="buyItem('Корона', 50, '👑')" class="shop-buy-btn">Купить</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-icon">🎒</div>
+                    <div class="shop-item-name">Рюкзак</div>
+                    <div class="shop-item-price">100 💰</div>
+                    <button onclick="buyItem('Рюкзак', 100, '🎒')" class="shop-buy-btn">Купить</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-icon">⚔️</div>
+                    <div class="shop-item-name">Меч</div>
+                    <div class="shop-item-price">150 💰</div>
+                    <button onclick="buyItem('Меч', 150, '⚔️')" class="shop-buy-btn">Купить</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-icon">🛡️</div>
+                    <div class="shop-item-name">Щит</div>
+                    <div class="shop-item-price">200 💰</div>
+                    <button onclick="buyItem('Щит', 200, '🛡️')" class="shop-buy-btn">Купить</button>
+                </div>
+            </div>
+
+            <h2>Мой инвентарь</h2>
+            <div id="inventoryContainer" class="inventory-grid">
+                <!-- Инвентарь -->
+            </div>
+        </div>
+
+        <!-- ДРУЗЬЯ -->
+        <div class="page" id="friendsPage">
+            <h1>Друзья</h1>
+            
+            <div class="friends-section">
+                <h2>Добавить друга</h2>
+                <div class="add-friend">
+                    <input type="text" id="friendUsername" placeholder="Введите никнейм" class="auth-input">
+                    <button onclick="sendFriendRequest()" class="cta-button">Отправить заявку</button>
+                </div>
+            </div>
+
+            <div class="friends-section">
+                <h2>Заявки в друзья (<span id="requestsCount">0</span>)</h2>
+                <div id="friendRequestsContainer" class="friends-list">
+                    <!-- Заявки -->
+                </div>
+            </div>
+
+            <div class="friends-section">
+                <h2>Мои друзья (<span id="friendsCount">0</span>)</h2>
+                <div id="friendsListContainer" class="friends-list">
+                    <!-- Список друзей -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Модальное окно игры -->
+    <div class="game-modal" id="gameModal">
+        <div class="game-modal-content">
+            <button class="game-close" onclick="closeGame()">✕</button>
+            <div id="gameContainer"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

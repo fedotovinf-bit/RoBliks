@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoBliks - Вход</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-logo">RoBliks</div>
+        
+        <!-- Форма входа -->
+        <div class="auth-form" id="loginForm">
+            <h2>Вход</h2>
+            <input type="text" id="loginUsername" placeholder="Никнейм" class="auth-input">
+            <input type="password" id="loginPassword" placeholder="Пароль" class="auth-input">
+            <button onclick="login()" class="auth-button">Войти</button>
+            <button onclick="loginAsGuest()" class="auth-button-secondary">Войти как гость</button>
+            <p class="auth-switch">Нет аккаунта? <span onclick="showRegister()">Зарегистрироваться</span></p>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div class="auth-form hidden" id="registerForm">
+            <h2>Регистрация</h2>
+            <input type="text" id="regUsername" placeholder="Никнейм" class="auth-input">
+            <input type="email" id="regEmail" placeholder="Email" class="auth-input">
+            <input type="password" id="regPassword" placeholder="Пароль" class="auth-input">
+            <button onclick="register()" class="auth-button">Создать аккаунт</button>
+            <p class="auth-switch">Уже есть аккаунт? <span onclick="showLogin()">Войти</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Переключение между формами
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        // Регистрация
+        function register() {
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            if (!username || !email || !password) {
+                alert('Заполните все поля!');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('robliks_users') || '[]');
+            
+            // Проверка на уникальность никнейма
+            if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+                alert('Этот никнейм уже занят!');
+                return;
+            }
+
+            // Создание нового пользователя
+            const newUser = {
+                id: Date.now(),
+                username: username,
+                email: email,
+                password: password,
+                coins: 100,
+                friends: [],
+                followers: [],
+                friendRequests: [],
+                inventory: [],
+                avatar: '👤',
+                posts: [],
+                timeInGame: 0
+            };
+
+            users.push(newUser);
+            localStorage.setItem('robliks_users', JSON.stringify(users));
+            
+            alert('Аккаунт создан! Теперь войдите.');
+            showLogin();
+        }
+
+        // Вход
+        function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                alert('Заполните все поля!');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('robliks_users') || '[]');
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                localStorage.setItem('robliks_current_user', JSON.stringify(user));
+                window.location.href = 'main.html';
+            } else {
+                alert('Неверный никнейм или пароль!');
+            }
+        }
+
+        // Вход как гость
+        function loginAsGuest() {
+            const guestUser = {
+                id: 'guest_' + Date.now(),
+                username: 'Гость',
+                isGuest: true,
+                coins: 50,
+                friends: [],
+                followers: [],
+                friendRequests: [],
+                inventory: [],
+                avatar: '👤',
+                posts: [],
+                timeInGame: 0
+            };
+            
+            localStorage.setItem('robliks_current_user', JSON.stringify(guestUser));
+            window.location.href = 'main.html';
+        }
+    </script>
+</body>
+</html>
